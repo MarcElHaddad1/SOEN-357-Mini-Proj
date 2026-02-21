@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="PillPal">
+    <meta name="theme-color" content="#667eea">
+    <title>PillPal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body>
+    <div class="iphone-frame">
+        <div class="iphone-notch"></div>
+        
+        <!-- Login Page -->
+        <div id="loginPage" class="login-page">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1>PillPal</h1>
+                    <p>Your Personal Medication Manager</p>
+                </div>
+                
+                <div class="login-form">
+                    <div class="pill-icon">💊</div>
+                    
+                    <input type="email" id="loginEmail" placeholder="Email" class="login-input">
+                    <input type="password" id="loginPassword" placeholder="Password" class="login-input">
+                    
+                    <button onclick="handleLogin()" class="login-btn">Login</button>
+                    
+                    <p class="signup-text">Don't have an account? <span onclick="toggleSignup()">Sign Up</span></p>
+                    
+                    <div id="signupForm" class="signup-form" style="display: none;">
+                        <input type="text" id="signupName" placeholder="Full Name" class="login-input">
+                        <input type="email" id="signupEmail" placeholder="Email" class="login-input">
+                        <input type="password" id="signupPassword" placeholder="Password" class="login-input">
+                        <input type="password" id="signupConfirm" placeholder="Confirm Password" class="login-input">
+                        
+                        <button onclick="handleSignup()" class="login-btn">Create Account</button>
+                        <button onclick="toggleSignup()" class="login-btn back-btn">Back to Login</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main App -->
+        <div id="mainApp" class="main-app" style="display: none;">
+        <!-- Header -->
+        <header class="header">
+            <h1>PillPal</h1>
+            <p>Your Personal Medication Manager</p>
+        </header>
+
+        <!-- Main Content Area -->
+        <main class="content">
+            <!-- Home Tab -->
+            <section id="home" class="tab-content active">
+                <h2>Welcome to Health Companion</h2>
+                <div class="home-grid">
+                    <div class="home-card">
+                        <div class="card-icon">💊</div>
+                        <h3>My Medications</h3>
+                        <div class="add-section">
+                            <input type="text" id="medName" placeholder="Medication name">
+                            <input type="text" id="medDosage" placeholder="Dosage">
+                            <div class="med-days-picker">
+                                <p class="med-days-label">Select days (repeats weekly)</p>
+                                <div class="med-days-grid">
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="0">Sun</label>
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="1">Mon</label>
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="2">Tue</label>
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="3">Wed</label>
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="4">Thu</label>
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="5">Fri</label>
+                                    <label class="med-day-option"><input type="checkbox" class="med-day-checkbox" value="6">Sat</label>
+                                </div>
+                            </div>
+                            <button onclick="addMedication()">Add</button>
+                        </div>
+                        <div id="medicationList" class="list-container">
+                            <!-- Medications will be added here -->
+                        </div>
+                    </div>
+
+                    <div class="home-card">
+                        <div class="card-icon">📅</div>
+                        <h3>Upcoming Appointments</h3>
+                        <div class="add-section">
+                            <input type="text" id="docName" placeholder="Doctor/Healthcare Provider">
+                            <input type="datetime-local" id="appDateTime" placeholder="Date & Time">
+                            <input type="text" id="appReason" placeholder="Reason for visit">
+                            <button onclick="addAppointment()">Schedule</button>
+                        </div>
+                        <div id="appointmentList" class="list-container">
+                            <!-- Appointments will be added here -->
+                        </div>
+                    </div>
+                </div>
+
+                <div class="quick-stats">
+                    <h3>Your Health Summary</h3>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <p class="stat-label">Medications</p>
+                            <p class="stat-value" id="medCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-label">Upcoming Appointments</p>
+                            <p class="stat-value" id="appCount">0</p>
+                        </div>
+                        <div class="stat-card">
+                            <p class="stat-label">Completed Today</p>
+                            <p class="stat-value" id="completedCount">0</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Messages Tab -->
+            <section id="messages" class="tab-content">
+                <h2>Messages</h2>
+                <div class="messages-container">
+                    <div id="messagesList" class="messages-list">
+                        <!-- Messages will be displayed here -->
+                    </div>
+                    <div class="message-input-area">
+                        <textarea id="messageText" placeholder="Type your message..."></textarea>
+                        <button onclick="sendMessage()">Send</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Calendar Tab -->
+            <section id="calendar" class="tab-content">
+                <h2>Calendar</h2>
+                <div class="calendar-container">
+                    <div class="calendar-header">
+                        <button onclick="previousMonth()">&lt;</button>
+                        <h3 id="monthYear"></h3>
+                        <button onclick="nextMonth()">&gt;</button>
+                    </div>
+                    <div class="calendar-weekdays">
+                        <div>Sun</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                    </div>
+                    <div id="calendarDays" class="calendar-days"></div>
+                </div>
+                <div id="calendarEvents" class="calendar-events">
+                    <h3>Events for Today</h3>
+                    <div id="eventsList" class="list-container"></div>
+                </div>
+            </section>
+
+            <!-- Profile Tab -->
+            <section id="profile" class="tab-content">
+                <h2>My Profile</h2>
+                <div class="profile-container">
+                    <div class="profile-card">
+                        <div class="profile-avatar">👤</div>
+                        <div class="profile-info">
+                            <label>Full Name</label>
+                            <input type="text" id="userName" placeholder="Enter your name">
+                            
+                            <label>Email</label>
+                            <input type="email" id="userEmail" placeholder="Enter your email">
+                            
+                            <label>Phone Number</label>
+                            <input type="tel" id="userPhone" placeholder="Enter your phone number">
+                            
+                            <label>Age</label>
+                            <input type="number" id="userAge" placeholder="Enter your age">
+                            
+                            <label>Medical Conditions</label>
+                            <textarea id="medicalConditions" placeholder="List any chronic conditions or important medical info"></textarea>
+                            
+                            <button onclick="saveProfile()">Save Profile</button>
+                            <button onclick="logout()" class="logout-btn">Logout</button>
+                        </div>
+                    </div>
+
+                    <div class="profile-stats">
+                        <h3>Your Statistics</h3>
+                        <div class="stats-detailed">
+                            <p><strong>Total Medications:</strong> <span id="totalMeds">0</span></p>
+                            <p><strong>Total Appointments:</strong> <span id="totalAppts">0</span></p>
+                            <p><strong>Completed Tasks:</strong> <span id="totalCompleted">0</span></p>
+                            <p><strong>Member Since:</strong> <span id="memberSince">Today</span></p>
+                        </div>
+                        <h3>Completed Appointments</h3>
+                        <div id="completedAppointmentsList" class="list-container"></div>
+                    </div>
+                </div>
+
+                <div class="history-section">
+                    <h3>Recent Activity</h3>
+                    <div id="historyList" class="list-container"></div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="navbar">
+            <button class="nav-btn active" data-tab="home"><span class="nav-icon">🏠</span><span class="nav-label">Home</span></button>
+            <button class="nav-btn" data-tab="messages"><span class="nav-icon">💬</span><span class="nav-label">Messages</span></button>
+            <button class="nav-btn" data-tab="calendar"><span class="nav-icon">📅</span><span class="nav-label">Calendar</span></button>
+            <button class="nav-btn" data-tab="profile"><span class="nav-icon">👤</span><span class="nav-label">Profile</span></button>
+        </nav>
+
+        <!-- Notifications -->
+        <div id="notification" class="notification"></div>
+        </div>
+        <div class="iphone-home-indicator"></div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Register service worker for PWA
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('service-worker.js').catch(() => {});
+        }
+    </script>
+</body>
+</html>
